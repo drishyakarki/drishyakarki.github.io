@@ -192,16 +192,28 @@ const CONTENT = {
 
     skills: [
         {
-            category: "Deep learning and AI",
-            items: ["PyTorch", "scikit-learn", "Hugging Face", "OpenCV", "NumPy", "Pandas", "SciPy", "Matplotlib", "Computer vision", "NLP", "Transformers", "Graph neural networks", "LLM fine-tuning"]
+            category: "Research areas",
+            items: ["Video understanding", "Action recognition and spotting", "Multimodal learning", "Representation learning", "Model interpretability"]
+        },
+        {
+            category: "Model architectures",
+            items: ["Transformers", "Graph neural networks (GNNs)", "Convolutional neural networks (CNNs)", "Large language models (LLMs)"]
+        },
+        {
+            category: "Machine learning",
+            items: ["PyTorch", "Hugging Face", "scikit-learn", "OpenCV"]
+        },
+        {
+            category: "Data and visualisation",
+            items: ["NumPy", "Pandas", "SciPy", "Matplotlib"]
         },
         {
             category: "Programming",
-            items: ["Python", "C++", "JavaScript", "TypeScript", "Dart"]
+            items: ["Python", "C++"]
         },
         {
-            category: "Frameworks and tools",
-            items: ["Flask", "FastAPI", "React", "Flutter", "Docker", "Git", "Linux"]
+            category: "Tools and deployment",
+            items: ["FastAPI", "Flask", "Docker", "Git", "Linux"]
         }
     ]
 };
