@@ -4,7 +4,7 @@ Personal portfolio of Drishya Karki. Plain HTML, CSS and JavaScript, with no bui
 
 ## Updating the site
 
-Recent updates, research, projects and skills all live in `content.js`. Edit that file, commit and push. The same list feeds the home page and the separate pages.
+Papers, projects, experience, updates and skills all live in `content.js`. Edit that file, commit and push. The same lists feed the home page and the separate pages.
 
 To preview, open `index.html` in a browser.
 
@@ -15,15 +15,20 @@ To preview, open `index.html` in a browser.
 | `content.js` | The content you will change most often |
 | `index.html` | Home page with every section |
 | `about.html`, `research.html`, `projects.html`, `skills.html`, `contact.html` | Separate pages |
-| `script.js` | Renders the content, navbar, animations and contact form |
+| `404.html` | Shown when a page does not exist |
+| `script.js` | Renders the content, menu and contact form |
+| `pitch.js` | The interactive football pitch on the home page |
 | `style.css` | Styles |
-| `dk.jpg` | Profile photo |
+| `dk.webp`, `share.png`, `favicon.svg`, `apple-touch-icon.png` | Photo, link preview image and icons |
+| `outfit.woff2`, `OFL.txt` | The Outfit font and its license |
 | `CNAME` | Custom domain for GitHub Pages |
 
-## Contact form
+## Security
 
-Messages are emailed through EmailJS and also logged to a Google Sheet through an Apps Script web app. The IDs are in `script.js`. They are visible to visitors by design, so never put a password or private key in this repository.
+Every page has a Content Security Policy that only allows files from this site and requests to EmailJS. If you add an outside script, font or image, it will be blocked until you add its address to the policy in each HTML file.
+
+The EmailJS IDs in `script.js` are public by design. Never put a password or private key in this repository.
 
 ---
 
-Designed by Ishor Acharya for Drishya Karki.
+Originally designed by Ishor Acharya for Drishya Karki.

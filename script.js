@@ -4,183 +4,182 @@ document.addEventListener('DOMContentLoaded', () => {
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
 
-    const titleHtml = (item) => item.link
-        ? `<a class="card-link" href="${escapeHtml(item.link)}" target="_blank" rel="noopener">${escapeHtml(item.title)}</a>`
-        : escapeHtml(item.title);
+    const link = (url, label, about) => `
+        <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"${about ? ` aria-label="${escapeHtml(`${label}: ${about}`)}"` : ''}>${escapeHtml(label)}</a>`;
 
-    const descriptionHtml = (item) => item.description ? `<p>${escapeHtml(item.description)}</p>` : '';
+    // Item titles sit one level below the page title, which is an h1 on the
+    // separate pages and an h2 inside the home page.
+    const level = document.querySelector('.page-title') ? 'h2' : 'h3';
+    const heading = (text) => `<${level} class="item-title">${escapeHtml(text)}</${level}>`;
 
-    const projectCard = (p) => `
-        <div class="project-card">
-            <div class="project-img">
-                <i class="${escapeHtml(p.icon || 'fas fa-code')}"></i>
-            </div>
-            <div class="project-info">
-                <h3>${titleHtml(p)}</h3>
-                ${descriptionHtml(p)}
-                <div class="project-tags">
-                    ${(p.tags || []).map(t => `<span>${escapeHtml(t)}</span>`).join('')}
+    const linkRow = (item) => (item.links || []).length === 0 ? '' : `
+        <p class="link-row">${item.links.map(l => link(l.url, l.label, item.title)).join('')}</p>`;
+
+    const authorsHtml = (authors) => escapeHtml(authors).replace('Drishya Karki', '<strong>Drishya Karki</strong>');
+
+    const citeHtml = (paper) => !paper.bibtex ? '' : `
+        <details class="cite">
+            <summary>Cite this paper</summary>
+            <pre tabindex="0">${escapeHtml(paper.bibtex)}</pre>
+            <button type="button" class="btn btn-small" data-copy>Copy BibTeX</button>
+        </details>`;
+
+    const paperText = (paper) => `
+        ${heading(paper.title)}
+        <p class="meta">${authorsHtml(paper.authors)}</p>
+        <p class="venue">${escapeHtml(paper.venue)}</p>
+        <p>${escapeHtml(paper.description)}</p>
+        ${linkRow(paper)}
+        ${citeHtml(paper)}`;
+
+    const resultsTable = ({ columns, rows }) => `
+        <table class="results">
+            <caption>Best model of each kind</caption>
+            <thead><tr><td></td>${columns.map(c => `<th scope="col">${escapeHtml(c)}</th>`).join('')}</tr></thead>
+            <tbody>${rows.map(r => `
+                <tr><th scope="row">${escapeHtml(r.label)}</th>${r.values.map(v => `<td>${escapeHtml(v)}</td>`).join('')}</tr>`).join('')}
+            </tbody>
+        </table>`;
+
+    const templates = {
+        featured: (p) => `<article class="paper paper-featured"><div>${paperText(p)}</div>${p.results ? resultsTable(p.results) : ''}</article>`,
+        papers: (p) => `<article class="paper">${paperText(p)}</article>`,
+        projects: (p) => `
+            <article class="project">
+                ${heading(p.title)}
+                <div>
+                    <p>${escapeHtml(p.description)}</p>
+                    <p class="meta">${escapeHtml((p.tags || []).join(', '))}</p>
                 </div>
-                ${p.link ? '<div class="project-links" aria-hidden="true"><i class="fab fa-github"></i> View</div>' : ''}
-            </div>
-        </div>`;
-
-    const researchItem = (r) => `
-        <div class="research-item">
-            <div class="research-icon"><i class="${escapeHtml(r.icon || 'fas fa-file-alt')}"></i></div>
-            <div class="research-details">
-                <h3 class="research-title">${titleHtml(r)}</h3>
-                ${descriptionHtml(r)}
-                <span class="research-tag">${escapeHtml(r.tag)}</span>
-            </div>
-        </div>`;
-
-    const updateItem = (u) => `
-        <div class="update-item ${u.link ? '' : 'no-link'}">
-            <div class="update-icon"><i class="${escapeHtml(u.icon || 'fas fa-exclamation-circle')}"></i></div>
-            <div class="update-details">
-                <h3 class="update-title">${titleHtml(u)}</h3>
-                <span class="update-tag">${escapeHtml(u.tag)}</span>
-            </div>
-        </div>`;
-
-    const skillCategory = (s) => `
-        <div class="skill-category">
-            <h3>${escapeHtml(s.category)}</h3>
-            <div class="skill-tags">
-                ${(s.items || []).map(item => `<span>${escapeHtml(item)}</span>`).join('')}
-            </div>
-        </div>`;
-
-    // Shows `pageSize` items at a time where the page has a "load more" button,
-    // and everything where it does not.
-    const renderList = (containerId, buttonId, items, template, pageSize) => {
-        const container = document.getElementById(containerId);
-        if (!container) return;
-
-        const button = document.getElementById(buttonId);
-        let shown = button ? pageSize : items.length;
-
-        const render = () => {
-            container.innerHTML = items.slice(0, shown).map(template).join('');
-            if (button) button.parentElement.style.display = items.length > shown ? 'flex' : 'none';
-        };
-
-        if (button) {
-            button.addEventListener('click', () => {
-                shown += pageSize;
-                render();
-            });
-        }
-        render();
+                ${linkRow(p)}
+            </article>`,
+        experience: (e) => `
+            <li>
+                ${heading(e.title)}
+                <p class="meta">${escapeHtml(e.place)}${e.date ? `, ${escapeHtml(e.date)}` : ''}</p>
+                <p>${escapeHtml(e.description)}</p>
+            </li>`,
+        updates: (u) => `
+            <li>
+                <span class="meta">${escapeHtml(u.date)}</span>
+                <span>${u.url ? link(u.url, u.title) : escapeHtml(u.title)}</span>
+            </li>`,
+        skills: (s) => `
+            <div>
+                <dt>${escapeHtml(s.category)}</dt>
+                <dd>${escapeHtml(s.items.join(', '))}</dd>
+            </div>`
     };
 
-    renderList('importantContainer', 'btnLoadMore', CONTENT.updates, updateItem, 10);
-    renderList('researchContainer', 'btnLoadMoreResearch', CONTENT.research, researchItem, 3);
-    renderList('projectsContainer', 'btnLoadMoreProjects', CONTENT.projects, projectCard, 3);
-    renderList('skillsContainer', 'btnLoadMoreSkills', CONTENT.skills, skillCategory, 3);
+    const lists = { ...CONTENT, featured: [CONTENT.featuredPaper] };
+    document.querySelectorAll('[data-list]').forEach(container => {
+        const name = container.dataset.list;
+        container.innerHTML = lists[name].map(templates[name]).join('');
+    });
 
-    // --- Navbar ---
-    const navbar = document.querySelector('.navbar');
+    // The sections above fill in after the page loads, so a link such as
+    // index.html#projects has to be followed again once they are in place.
+    if (location.hash) {
+        const target = document.getElementById(location.hash.slice(1));
+        if (target) target.scrollIntoView({ behavior: 'instant' });
+    }
+
+    document.querySelectorAll('[data-copy]').forEach(button => {
+        button.addEventListener('click', async () => {
+            const pre = button.parentElement.querySelector('pre');
+            try {
+                await navigator.clipboard.writeText(pre.textContent);
+                button.textContent = 'Copied';
+            } catch {
+                getSelection().selectAllChildren(pre);
+                button.textContent = 'Selected, press Ctrl+C';
+            }
+            setTimeout(() => { button.textContent = 'Copy BibTeX'; }, 2500);
+        });
+    });
+
+    // --- Phone menu ---
     const navToggle = document.getElementById('navToggle');
     const navLinks = document.getElementById('navLinks');
 
-    window.addEventListener('scroll', () => {
-        navbar.classList.toggle('scrolled', window.scrollY > 50);
-    });
-
     const setMenuOpen = (open) => {
-        navLinks.classList.toggle('active', open);
-        navToggle.classList.toggle('open', open);
+        navLinks.classList.toggle('open', open);
         navToggle.setAttribute('aria-expanded', String(open));
+        navToggle.textContent = open ? 'Close' : 'Menu';
     };
 
-    navToggle.addEventListener('click', () => setMenuOpen(!navLinks.classList.contains('active')));
+    navToggle.addEventListener('click', () => setMenuOpen(!navLinks.classList.contains('open')));
     navLinks.addEventListener('click', (e) => {
         if (e.target.closest('a')) setMenuOpen(false);
     });
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+        if (e.key === 'Escape' && navLinks.classList.contains('open')) {
             setMenuOpen(false);
             navToggle.focus();
         }
     });
 
-    // --- Fade-in animations ---
-    const fadeObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) entry.target.classList.add('active');
-        });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-    document.querySelectorAll('.animate-up').forEach(el => fadeObserver.observe(el));
-
-    // --- Highlight the current section in the navbar ---
-    // Only the home page links to its own sections. Other pages keep the
-    // highlight that is set in their HTML.
+    // --- Highlight the current section in the navbar (home page only) ---
     const sectionLinks = document.querySelectorAll('.nav-links a[href^="#"]');
     if (sectionLinks.length > 0) {
-        const sectionObserver = new IntersectionObserver((entries) => {
+        const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (!entry.isIntersecting) return;
-                sectionLinks.forEach(link => {
-                    link.classList.toggle('active-link', link.getAttribute('href') === `#${entry.target.id}`);
+                sectionLinks.forEach(a => {
+                    if (a.getAttribute('href') === `#${entry.target.id}`) a.setAttribute('aria-current', 'true');
+                    else a.removeAttribute('aria-current');
                 });
             });
-        }, { rootMargin: '-50% 0px -50% 0px' });
-
-        document.querySelectorAll('section[id]').forEach(section => sectionObserver.observe(section));
+        }, { rootMargin: '-25% 0px -75% 0px' });
+        document.querySelectorAll('section[id]').forEach(section => observer.observe(section));
     }
 
-    // --- Contact form (EmailJS, with a copy logged to Google Sheets) ---
-    const EMAILJS_PUBLIC_KEY = 'ipFQK452e3OO4lhtZ';
-    const EMAILJS_SERVICE_ID = 'service_k5zi9as';
-    const EMAILJS_TEMPLATE_ID = 'template_4syi3oo';
-    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxqdnauWoKS_TpfjG0JovO4LPCQ_8__oZpcLNN4zAYjLqjfaYoN0GKyMBLuuWlsKtsY/exec';
+    // --- Contact form (delivered by EmailJS) ---
+    // These IDs are public by design. Never put a private key here.
+    const EMAILJS = {
+        service_id: 'service_k5zi9as',
+        template_id: 'template_4syi3oo',
+        user_id: 'ipFQK452e3OO4lhtZ'
+    };
 
-    const contactForm = document.getElementById('contact-form');
-    if (contactForm) {
-        contactForm.addEventListener('submit', async (e) => {
+    const form = document.getElementById('contact-form');
+    if (form) {
+        const button = form.querySelector('button');
+        const status = document.getElementById('form-status');
+
+        const showStatus = (message, failed) => {
+            status.textContent = message;
+            status.classList.toggle('failed', Boolean(failed));
+        };
+
+        form.addEventListener('submit', async (e) => {
             e.preventDefault();
+            const fields = Object.fromEntries(new FormData(form));
 
-            const submitBtn = contactForm.querySelector('button');
-            const originalText = submitBtn.innerText;
-            const fields = new FormData(contactForm);
+            // People never see this field, so only a bot fills it in.
+            const isBot = fields.website !== '';
+            delete fields.website;
 
-            submitBtn.innerText = 'Sending...';
-            submitBtn.disabled = true;
-
-            // The sheet is only a log, so a failure here must not look like
-            // a failed message to the visitor.
-            fetch(GOOGLE_SCRIPT_URL, {
-                method: 'POST',
-                mode: 'no-cors',
-                body: JSON.stringify({
-                    name: fields.get('from_name'),
-                    email: fields.get('from_email'),
-                    message: fields.get('message')
-                })
-            }).catch(error => console.warn('Could not log the message to Google Sheets:', error));
-
+            button.disabled = true;
+            showStatus('Sending...');
             try {
-                await emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, contactForm, { publicKey: EMAILJS_PUBLIC_KEY });
+                if (!isBot) {
+                    const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ ...EMAILJS, template_params: fields }),
+                        signal: AbortSignal.timeout(20000)
+                    });
+                    if (!response.ok) throw new Error(`EmailJS ${response.status}: ${await response.text()}`);
+                }
+                form.reset();
+                showStatus('Message sent. Thank you, I will get back to you.');
             } catch (error) {
                 console.error('Could not send the message:', error);
-                alert('Your message could not be sent. Please use the "Send me an email" link instead.');
-                submitBtn.innerText = originalText;
-                submitBtn.disabled = false;
-                return;
+                showStatus('Your message was not sent. Your text is still here, so you can try again or reach me on LinkedIn or WhatsApp.', true);
+            } finally {
+                button.disabled = false;
             }
-
-            submitBtn.innerText = 'Message Sent!';
-            submitBtn.style.background = 'var(--accent-color)';
-            contactForm.reset();
-
-            setTimeout(() => {
-                submitBtn.innerText = originalText;
-                submitBtn.style.background = '';
-                submitBtn.disabled = false;
-            }, 3000);
         });
     }
 });
