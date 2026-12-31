@@ -389,13 +389,13 @@ section {
     padding: 0 0 1.75rem 2.75rem;
 }
 
-.journey li > * {
+.journey.playing li > * {
     opacity: 0;
     transform: translateY(10px);
     transition: opacity 0.5s, transform 0.5s;
 }
 
-.journey .reached > * {
+.journey.playing .reached > * {
     opacity: 1;
     transform: none;
 }
@@ -705,6 +705,42 @@ footer {
     .updates li {
         grid-template-columns: minmax(0, 1fr);
         gap: 0;
+    }
+}
+
+/* Browsers without JavaScript cannot open the phone menu, so it stays open */
+@media (scripting: none) {
+    .navbar {
+        position: static;
+    }
+
+    .nav-toggle {
+        display: none;
+    }
+
+    .navbar .container {
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        display: flex;
+        position: static;
+        flex-flow: row wrap;
+        gap: 0 1rem;
+        padding: 0;
+        border: 0;
+    }
+}
+
+/* A printed page shows all the jobs, even if the trail has not played */
+@media print {
+    .journey.playing li > * {
+        opacity: 1;
+        transform: none;
+    }
+
+    .navbar {
+        position: static;
     }
 }
 
