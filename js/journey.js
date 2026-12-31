@@ -17,7 +17,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const TRAVEL = 600;
     const REST = 230;
     const DURATION = stops.length * (TRAVEL + REST);
-    const EDGE = 64;
 
     let distances = [];
     let elapsed = 0;
@@ -27,46 +26,49 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Wide screens get a ridge that climbs to the right, phones a line that runs down.
     const draw = () => {
-        const wide = matchMedia('(min-width: 1000px)').matches;
-        const edge = wide ? EDGE : 0;
+        const wide = matchMedia('(min-width: 62.5em)').matches;
+        // Sizes below are for normal text and grow with it.
+        const unit = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+        const edge = wide ? 64 * unit : 0;
         const width = list.clientWidth;
         const trail = [];
         const stopIndexes = [];
 
         if (wide) {
             const step = width / stops.length;
-            const climb = 170 / Math.max(1, stops.length - 1);
+            const climb = 170 * unit / Math.max(1, stops.length - 1);
             const dips = [[0.2, 16], [0.36, 7], [0.55, 24], [0.68, 14], [0.84, 20]];
-            trail.push([-edge, 262], [-edge / 2, 238]);
+            trail.push([-edge, 262 * unit], [-edge / 2, 238 * unit]);
             stops.forEach((stop, i) => {
-                const x = i * step + 10;
-                const y = 216 - i * climb;
+                const x = i * step + 10 * unit;
+                const y = 216 * unit - i * climb;
                 stop.style.setProperty('--y', `${y}px`);
                 stopIndexes.push(trail.length);
                 trail.push([x, y]);
                 if (i === stops.length - 1) return;
                 dips.forEach(([part, dip], n) => {
-                    trail.push([x + part * step, y - part * climb + dip + ((i * 5 + n * 3) % 7) - 3]);
+                    trail.push([x + part * step, y - part * climb + (dip + ((i * 5 + n * 3) % 7) - 3) * unit]);
                 });
             });
         } else {
             stops.forEach((stop, i) => {
                 stop.style.removeProperty('--y');
                 stopIndexes.push(i);
-                trail.push([11, stop.offsetTop + 13]);
+                trail.push([11 * unit, stop.offsetTop + 13 * unit]);
             });
         }
 
         const height = list.offsetHeight;
         svg.setAttribute('viewBox', `${-edge} 0 ${width + 2 * edge} ${height}`);
+        sun.setAttribute('r', 11 * unit);
         track.setAttribute('d', toPath(trail));
         line.setAttribute('d', toPath(trail));
 
         const [x, y] = trail.at(-1);
         const rest = width + edge - x;
         hill.setAttribute('d', !wide ? '' : `${toPath([
-            ...trail, [x + rest * 0.2, y + 20], [x + rest * 0.45, y + 13], [x + rest * 0.7, y + 40],
-            [x + rest, y + 52], [width + edge, height], [-edge, height]
+            ...trail, [x + rest * 0.2, y + 20 * unit], [x + rest * 0.45, y + 13 * unit], [x + rest * 0.7, y + 40 * unit],
+            [x + rest, y + 52 * unit], [width + edge, height], [-edge, height]
         ])}Z`);
 
         let total = 0;
