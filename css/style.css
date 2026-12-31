@@ -331,7 +331,120 @@ section {
     color: #f03a5c;
 }
 
-/* Experience, education and awards */
+/* Experience: a mountain trail, drawn and played by journey.js */
+.experience {
+    overflow-x: clip;
+}
+
+.journey {
+    position: relative;
+}
+
+.journey svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    overflow: visible;
+}
+
+.journey-track,
+.journey-line {
+    fill: none;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke: #4a6687;
+}
+
+.journey-line {
+    stroke-width: 3;
+    stroke: var(--accent);
+}
+
+.journey-sun {
+    fill: #f6dcae;
+}
+
+.journey ol {
+    position: relative;
+    list-style: none;
+}
+
+.journey li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.15rem;
+    padding: 0 0 1.75rem 2.75rem;
+}
+
+.journey li > * {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s, transform 0.5s;
+}
+
+.journey .reached > * {
+    opacity: 1;
+    transform: none;
+}
+
+/* The dot of each stop. The sun takes its place while it is there. */
+.journey li::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    left: 5px;
+    box-sizing: border-box;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #4a6687;
+    border-radius: 50%;
+    background: var(--bg);
+}
+
+.journey .reached::before {
+    border-color: var(--accent);
+    background: var(--accent);
+}
+
+.journey .current::before {
+    opacity: 0;
+}
+
+.journey .item-title {
+    font-size: 1.125rem;
+}
+
+@media (min-width: 1000px) {
+    .journey svg {
+        left: -64px;
+        width: calc(100% + 128px);
+        mask-image: linear-gradient(to right, transparent, #000 64px, #000 calc(100% - 64px), transparent);
+    }
+
+    .journey ol {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+    }
+
+    .journey li {
+        padding: calc(var(--y, 0px) + 1.9rem) 0.5rem 2.5rem 4px;
+    }
+
+    .journey .meta {
+        font-size: 0.9375rem;
+        text-wrap: balance;
+    }
+
+    .journey li::before {
+        top: calc(var(--y, 0px) - 6px);
+        left: 4px;
+    }
+}
+
+/* Education and awards */
 .timeline li {
     display: grid;
     grid-template-columns: 220px 3fr 2fr;

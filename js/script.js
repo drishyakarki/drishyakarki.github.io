@@ -31,7 +31,12 @@ document.addEventListener('DOMContentLoaded', () => {
         </li>`;
 
     const templates = {
-        experience: timelineItem,
+        experience: (e) => `
+            <li>
+                <span class="meta">${escapeHtml(e.date)}</span>
+                <span class="item-title">${escapeHtml(e.title)}</span>
+                <span class="meta">${escapeHtml(e.place)}</span>
+            </li>`,
         education: timelineItem,
         awards: timelineItem,
         papers: (p) => `
@@ -67,6 +72,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const name = container.dataset.list;
         level = container.closest('section').querySelector('h1') ? 'h2' : 'h3';
         const items = CONTENT[name].map(templates[name]);
+        // The trail starts at the first job.
+        if (name === 'experience') items.reverse();
         const shown = name === 'updates' ? 5 : items.length;
         container.innerHTML = items.slice(0, shown).join('');
         if (items.length > shown) {

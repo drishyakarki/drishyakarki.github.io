@@ -84,10 +84,24 @@
                 <div data-list="projects"></div>
             </div>
         </section>
-        <section id="experience">
+        <section id="experience" class="experience">
             <div class="container">
                 <h2>Experience</h2>
-                <ul class="timeline" data-list="experience"></ul>
+                <div class="journey">
+                    <svg aria-hidden="true">
+                        <defs>
+                            <linearGradient id="hillside" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#2b4564"/>
+                                <stop offset="0.95" stop-color="#0c0f13"/>
+                            </linearGradient>
+                        </defs>
+                        <path class="journey-hill" fill="url(#hillside)"/>
+                        <path class="journey-track"/>
+                        <path class="journey-line"/>
+                        <circle class="journey-sun" r="11"/>
+                    </svg>
+                    <ol data-list="experience"></ol>
+                </div>
                 <h3 class="timeline-title">Education</h3>
                 <ul class="timeline" data-list="education"></ul>
                 <h3 class="timeline-title">Certificates and awards</h3>
@@ -156,6 +170,7 @@
 
     <script src="js/content.js"></script>
     <script src="js/script.js"></script>
+    <script src="js/journey.js"></script>
 </body>
 
 </html>

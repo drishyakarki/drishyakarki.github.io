@@ -2,6 +2,7 @@
 // Edit it, commit and push, and every visitor sees the update.
 //
 // Items appear in the order written here, so put the newest first.
+// Jobs are the exception: write them newest first too, and the trail plays them oldest first.
 // Keep descriptions to one short line. Jobs, education and awards show only a title, place and date.
 // "links" and "url" are optional. Leave them out if there is nothing to show.
 
