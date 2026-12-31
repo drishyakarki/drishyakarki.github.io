@@ -325,6 +325,12 @@ section {
     margin-top: 1rem;
 }
 
+/* The crimson of the flag of Nepal, a little lighter so it reads well on dark */
+.nepal {
+    font-weight: 600;
+    color: #f03a5c;
+}
+
 /* Experience, education and awards */
 .timeline li {
     display: grid;
