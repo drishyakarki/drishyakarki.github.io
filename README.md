@@ -4,7 +4,7 @@ Personal portfolio of Drishya Karki. Plain HTML, CSS and JavaScript, with no bui
 
 ## Updating the site
 
-Papers, projects, experience, updates and skills all live in `content.js`. Edit that file, commit and push. The same lists feed the home page and the separate pages.
+Papers, projects, experience, education, updates and skills all live in `content.js`. Edit that file, commit and push. The same lists feed the home page and the separate pages.
 
 To preview, open `index.html` in a browser.
 

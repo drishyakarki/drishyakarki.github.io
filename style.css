@@ -54,6 +54,7 @@ a:hover {
 
 h1,
 h2,
+.timeline-title,
 .item-title {
     line-height: 1.2;
     font-weight: 600;
@@ -271,19 +272,27 @@ section {
     margin-top: 1rem;
 }
 
-.experience {
-    margin-top: 2.5rem;
+/* Experience, education and awards */
+.timeline li {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 2rem;
+    grid-template-columns: 220px 1fr;
+    gap: 0.25rem var(--gap);
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--line);
 }
 
-.experience .item-title {
+.timeline .item-title {
     font-size: 1.125rem;
+    font-weight: 600;
 }
 
-.about-text .experience p {
+.timeline p + p:not(.meta) {
     margin-top: 0.35rem;
+}
+
+.timeline-title {
+    margin: 2.5rem 0 1rem;
+    font-size: 1.375rem;
 }
 
 /* Research */
@@ -515,7 +524,8 @@ footer {
     .paper-featured,
     .contact-grid,
     .about-grid,
-    .project {
+    .project,
+    .timeline li {
         grid-template-columns: 1fr;
     }
 

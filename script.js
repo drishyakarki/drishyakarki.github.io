@@ -7,9 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const link = (url, label, about) => `
         <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"${about ? ` aria-label="${escapeHtml(`${label}: ${about}`)}"` : ''}>${escapeHtml(label)}</a>`;
 
-    // Item titles sit one level below the page title, which is an h1 on the
-    // separate pages and an h2 inside the home page.
-    const level = document.querySelector('.page-title') ? 'h2' : 'h3';
+    // Item titles sit one level below the heading of the section they are in.
+    let level = 'h3';
     const heading = (text) => `<${level} class="item-title">${escapeHtml(text)}</${level}>`;
 
     const linkRow = (item) => (item.links || []).length === 0 ? '' : `
@@ -41,7 +40,21 @@ document.addEventListener('DOMContentLoaded', () => {
             </tbody>
         </table>`;
 
+    const timelineItem = (e) => `
+        <li>
+            <span class="meta">${escapeHtml(e.date)}</span>
+            <div>
+                <p class="item-title">${escapeHtml(e.title)}</p>
+                <p class="meta">${escapeHtml(e.place)}</p>
+                ${e.description ? `<p>${escapeHtml(e.description)}</p>` : ''}
+                ${linkRow(e)}
+            </div>
+        </li>`;
+
     const templates = {
+        experience: timelineItem,
+        education: timelineItem,
+        awards: timelineItem,
         featured: (p) => `<article class="paper paper-featured"><div>${paperText(p)}</div>${p.results ? resultsTable(p.results) : ''}</article>`,
         papers: (p) => `<article class="paper">${paperText(p)}</article>`,
         projects: (p) => `
@@ -53,12 +66,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
                 ${linkRow(p)}
             </article>`,
-        experience: (e) => `
-            <li>
-                ${heading(e.title)}
-                <p class="meta">${escapeHtml(e.place)}${e.date ? `, ${escapeHtml(e.date)}` : ''}</p>
-                <p>${escapeHtml(e.description)}</p>
-            </li>`,
         updates: (u) => `
             <li>
                 <span class="meta">${escapeHtml(u.date)}</span>
@@ -74,6 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const lists = { ...CONTENT, featured: [CONTENT.featuredPaper] };
     document.querySelectorAll('[data-list]').forEach(container => {
         const name = container.dataset.list;
+        level = container.closest('section').querySelector('h1') ? 'h2' : 'h3';
         container.innerHTML = lists[name].map(templates[name]).join('');
     });
 

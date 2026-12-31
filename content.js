@@ -2,15 +2,15 @@
 // Edit it, commit and push, and every visitor sees the update.
 //
 // Items appear in the order written here, so put the newest first.
-// "links" and "date" are optional. Leave them out if there is nothing to show.
+// "links", "url" and "description" are optional. Leave them out if there is nothing to show.
 
 const CONTENT = {
     // The paper shown first, with its results table.
     featuredPaper: {
         title: "Pixels or Positions? Benchmarking Modalities in Group Activity Recognition",
         authors: "Drishya Karki, Merey Ramazanova, Anthony Cioppa, Silvio Giancola, Bernard Ghanem",
-        venue: "CVPR 2026 proceedings",
-        description: "To recognise what a football team is doing, is it better to watch the video or to follow where the players are? We built SoccerNet-GAR, which pairs broadcast video with player tracking for 87,939 group activities from the 64 matches of the 2022 World Cup. A small graph network on player positions beat the best video model.",
+        venue: "CVPR 2026 Workshops (CVsports)",
+        description: "To recognise what a football team is doing, is it better to watch the video or to follow where the players are? We built SoccerNet-GAR, which pairs broadcast video with player tracking for 87,939 group activities from the 64 matches of the 2022 World Cup. A small graph network on player positions beat the best video model. The dataset is now the basis of a SoccerNet 2027 challenge.",
         results: {
             columns: ["Player positions", "Broadcast video"],
             rows: [
@@ -20,15 +20,17 @@ const CONTENT = {
             ]
         },
         links: [
-            { label: "Paper", url: "https://arxiv.org/abs/2511.12606" },
+            { label: "Paper", url: "https://openaccess.thecvf.com/content/CVPR2026W/CVsports/html/Karki_Pixels_or_Positions_Benchmarking_Modalities_in_Group_Activity_Recognition_CVPRW_2026_paper.html" },
+            { label: "arXiv", url: "https://arxiv.org/abs/2511.12606" },
             { label: "Code", url: "https://github.com/drishyakarki/pixels_vs_positions" },
-            { label: "Dataset", url: "https://huggingface.co/datasets/OpenSportsLab/SoccerNet-GAR" }
+            { label: "Dataset", url: "https://huggingface.co/datasets/OpenSportsLab/SoccerNet-GAR" },
+            { label: "Challenge", url: "https://www.soccer-net.org/challenges/2027" }
         ],
-        bibtex: `@article{karki2025pixels,
-  title   = {Pixels or Positions? Benchmarking Modalities in Group Activity Recognition},
-  author  = {Karki, Drishya and Ramazanova, Merey and Cioppa, Anthony and Giancola, Silvio and Ghanem, Bernard},
-  journal = {arXiv preprint arXiv:2511.12606},
-  year    = {2025}
+        bibtex: `@inproceedings{karki2026pixels,
+  title     = {Pixels or Positions? Benchmarking Modalities in Group Activity Recognition},
+  author    = {Karki, Drishya and Ramazanova, Merey and Cioppa, Anthony and Giancola, Silvio and Ghanem, Bernard},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops},
+  year      = {2026}
 }`
     },
 
@@ -51,7 +53,7 @@ const CONTENT = {
     projects: [
         {
             title: "OpenSportsLib",
-            description: "An open-source Python library for training and running sports video models. I contribute tracking-based models, action spotting and dataset tools.",
+            description: "An open-source Python library for training and running sports video models. I helped develop it at KAUST, including tracking-based models, action spotting and dataset tools.",
             tags: ["Python", "PyTorch", "Sports video"],
             links: [
                 { label: "Code", url: "https://github.com/OpenSportsLab/opensportslib" },
@@ -59,49 +61,116 @@ const CONTENT = {
             ]
         },
         {
-            title: "7amba",
-            description: "A chat assistant fine-tuned from the Mamba language model and hosted on Hugging Face. It was my final-year project.",
-            tags: ["NLP", "Mamba", "Hugging Face"],
-            links: [{ label: "Code", url: "https://github.com/drishyakarki/7amba" }]
-        },
-        {
-            title: "GreenScan",
-            description: "Detects plant diseases from leaf photos with a ResNet-18 model, a Flask API and a React frontend.",
-            tags: ["Computer vision", "Flask", "React"],
-            links: [{ label: "Code", url: "https://github.com/drishyakarki/greenScan-PlantDiseaseDetector" }]
-        },
-        {
-            title: "TongueTechies",
-            description: "The team behind IndigeTranslate, a translation app that helps bridge language gaps for indigenous communities.",
-            tags: ["Python", "Dart", "Translation"],
-            links: [{ label: "Code", url: "https://github.com/TongueTechies/" }]
-        },
-        {
             title: "football_tools",
             description: "The scripts I keep reaching for when I analyse and visualise football data.",
             tags: ["Python", "Football analytics"],
             links: [{ label: "Code", url: "https://github.com/drishyakarki/football_tools" }]
+        },
+        {
+            title: "MicroGrad",
+            description: "A tiny deep learning library with automatic differentiation, written to learn how frameworks work inside. It is inspired by Andrej Karpathy, and its gradients are tested against PyTorch.",
+            tags: ["Python", "Autograd"],
+            links: [{ label: "Code", url: "https://github.com/drishyakarki/MicroGrad" }]
         }
     ],
 
     experience: [
         {
+            title: "AI Researcher",
+            place: "White Cloud Digital",
+            date: "Oct 2026 to now",
+            description: "I help write Intuitive AI Academy, a course on large language models and vision-language models.",
+            links: [{ label: "Intuitive AI Academy", url: "https://www.intuitiveai.academy/" }]
+        },
+        {
             title: "Research Engineer",
-            place: "King Abdullah University of Science and Technology (KAUST)",
-            description: "Action recognition and representation learning from video."
+            place: "KAUST, remote",
+            date: "Jan 2026 to Aug 2026",
+            description: "I published our work on group activity recognition at CVsports and helped develop OpenSportsLib. With the FIFA Research Institute at KAUST, I worked on spotting headers from player skeletons, to support medical and referee teams."
+        },
+        {
+            title: "Visiting Student",
+            place: "KAUST, remote",
+            date: "Nov 2024 to Nov 2025",
+            description: "I built efficient tracking-based models for recognising events in football, supervised by Silvio Giancola, Anthony Cioppa and Bernard Ghanem. In the OSL Action Spotting library, I raised the baseline from 34% to 76% tight mAP on two-class ball action spotting.",
+            links: [{ label: "OSL Action Spotting", url: "https://github.com/OpenSportsLab/OSL-ActionSpotting" }]
+        },
+        {
+            title: "AI Researcher",
+            place: "The AI Timeline, part-time",
+            date: "Jun 2024 to Nov 2024",
+            description: "I reviewed new AI papers every week and wrote articles about the most important ones. Our following on X grew from 200 to more than 10,000."
+        },
+        {
+            title: "AI and ML Engineer",
+            place: "Acid Integrations, remote",
+            date: "Nov 2023 to Nov 2024",
+            description: "I worked on a football scouting product: player tracking, jersey number detection, heatmaps, minimaps and a system that matches players with clubs."
+        },
+        {
+            title: "AI and ML Intern",
+            place: "Acid Integrations, remote",
+            date: "Aug 2023 to Nov 2023",
+            description: "I trained an English and German translation model and built a pipeline that adds translated, timed subtitles to video."
+        }
+    ],
+
+    education: [
+        {
+            title: "MSc in Computer Science, intelligent systems",
+            place: "University of Liège, Belgium",
+            date: "Sep 2026 to 2028"
         },
         {
             title: "Bachelor in Computer Engineering",
-            place: "Pokhara University",
-            description: "Final-year project on fine-tuning Mamba language models for chat."
+            place: "Pokhara University, Nepal",
+            date: "Jan 2019 to Sep 2024"
+        }
+    ],
+
+    awards: [
+        {
+            title: "Generative AI with Large Language Models",
+            place: "DeepLearning.AI and AWS",
+            date: "Mar 2024",
+            links: [{ label: "Certificate", url: "https://www.coursera.org/account/accomplishments/verify/KRVXQQ7VXHE6" }]
+        },
+        {
+            title: "Machine Learning Engineering for Production (MLOps)",
+            place: "DeepLearning.AI",
+            date: "Dec 2023",
+            links: [{ label: "Certificate", url: "https://www.coursera.org/account/accomplishments/specialization/PFXS5UXFDN78" }]
+        },
+        {
+            title: "Deep Learning Specialization",
+            place: "DeepLearning.AI",
+            date: "Dec 2023"
+        },
+        {
+            title: "Runner-up, Leapfrog Revampathon",
+            place: "Leapfrog Technology",
+            date: "Dec 2023"
         }
     ],
 
     updates: [
         {
-            title: "Pixels or Positions? is in the CVPR 2026 proceedings",
+            title: "SoccerNet 2027 opens a challenge built on our SoccerNet-GAR dataset",
+            date: "Oct 2026",
+            url: "https://www.soccer-net.org/challenges/2027"
+        },
+        {
+            title: "Joined White Cloud Digital as an AI Researcher",
+            date: "Oct 2026"
+        },
+        {
+            title: "Started my MSc in Computer Science at the University of Liège",
+            date: "Sep 2026"
+        },
+        {
+            title: "Pixels or Positions? published at CVsports, a CVPR 2026 workshop",
             date: "2026",
-            url: "https://scholar.google.com/citations?user=kEiZrhYAAAAJ&hl=en"
+            url: "https://openaccess.thecvf.com/content/CVPR2026W/CVsports/html/Karki_Pixels_or_Positions_Benchmarking_Modalities_in_Group_Activity_Recognition_CVPRW_2026_paper.html"
         },
         {
             title: "Pixels or Positions? released on arXiv",
@@ -118,7 +187,7 @@ const CONTENT = {
     skills: [
         {
             category: "Deep learning and AI",
-            items: ["PyTorch", "scikit-learn", "Hugging Face", "OpenCV", "NumPy", "Pandas", "SciPy", "Matplotlib", "Computer vision", "NLP"]
+            items: ["PyTorch", "scikit-learn", "Hugging Face", "OpenCV", "NumPy", "Pandas", "SciPy", "Matplotlib", "Computer vision", "NLP", "Transformers", "Graph neural networks", "LLM fine-tuning"]
         },
         {
             category: "Programming",
