@@ -9,7 +9,7 @@ const CONTENT = {
     featuredPaper: {
         title: "Pixels or Positions? Benchmarking Modalities in Group Activity Recognition",
         authors: "Drishya Karki, Merey Ramazanova, Anthony Cioppa, Silvio Giancola, Bernard Ghanem",
-        venue: "CVPR 2026 Workshops (CVsports)",
+        venue: "CVsports 2026 at CVPR",
         description: "To recognise what a football team is doing, is it better to watch the video or to follow where the players are? We built SoccerNet-GAR, which pairs broadcast video with player tracking for 87,939 group activities from the 64 matches of the 2022 World Cup. A small graph network on player positions beat the best video model. The dataset is now the basis of a SoccerNet 2027 challenge.",
         results: {
             columns: ["Player positions", "Broadcast video"],
@@ -86,7 +86,7 @@ const CONTENT = {
             title: "Research Engineer",
             place: "KAUST, remote",
             date: "Jan 2026 to Aug 2026",
-            description: "I published our work on group activity recognition at CVsports and helped develop OpenSportsLib. With the FIFA Research Institute at KAUST, I worked on spotting headers from player skeletons, to support medical and referee teams."
+            description: "I published our work on group activity recognition in CVsports 2026 at CVPR and helped develop OpenSportsLib. With the FIFA Research Institute at KAUST, I worked on spotting headers from player skeletons, to support medical and referee teams."
         },
         {
             title: "Visiting Student",
@@ -164,11 +164,11 @@ const CONTENT = {
             date: "Oct 2026"
         },
         {
-            title: "Started my MSc in Computer Science at the University of Liège",
+            title: "Started my master's in Computer Science at the University of Liège",
             date: "Sep 2026"
         },
         {
-            title: "Pixels or Positions? published at CVsports, a CVPR 2026 workshop",
+            title: "Pixels or Positions? published in CVsports 2026 at CVPR",
             date: "2026",
             url: "https://openaccess.thecvf.com/content/CVPR2026W/CVsports/html/Karki_Pixels_or_Positions_Benchmarking_Modalities_in_Group_Activity_Recognition_CVPRW_2026_paper.html"
         },
