@@ -12,6 +12,8 @@ const CONTENT = {
             authors: "Drishya Karki, Merey Ramazanova, Anthony Cioppa, Silvio Giancola, Bernard Ghanem",
             venue: "CVsports 2026 at CVPR",
             description: "A small model that only follows player positions beat the best video model we tested.",
+            image: "images/papers/pixels-or-positions.svg",
+            imageAlt: "Players shown first as pixels, then as connected positions",
             links: [
                 { label: "Paper", url: "https://openaccess.thecvf.com/content/CVPR2026W/CVsports/html/Karki_Pixels_or_Positions_Benchmarking_Modalities_in_Group_Activity_Recognition_CVPRW_2026_paper.html" },
                 { label: "arXiv", url: "https://arxiv.org/abs/2511.12606" },
@@ -31,6 +33,8 @@ const CONTENT = {
             authors: "Drishya Karki, Michiel Kamphuis, Angelecia Frey",
             venue: "arXiv preprint, 2025",
             description: "A compact maths test for small language models.",
+            image: "images/papers/easymath.svg",
+            imageAlt: "Three dots plus two dots equals five dots",
             links: [{ label: "Paper", url: "https://arxiv.org/abs/2505.14852" }],
             bibtex: `@article{karki2025easymath,
   title   = {EasyMath: A 0-shot Math Benchmark for SLMs},

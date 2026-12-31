@@ -16,13 +16,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const authorsHtml = (authors) => escapeHtml(authors).replace('Drishya Karki', '<strong>Drishya Karki</strong>');
 
-    const citeHtml = (paper) => !paper.bibtex ? '' : `
-        <details class="cite">
-            <summary>Cite this paper</summary>
-            <pre tabindex="0">${escapeHtml(paper.bibtex)}</pre>
-            <button type="button" class="btn btn-small" data-copy>Copy BibTeX</button>
-        </details>`;
-
     const timelineItem = (e) => `
         <li>
             <span class="meta">${escapeHtml(e.date)}</span>
@@ -37,13 +30,13 @@ document.addEventListener('DOMContentLoaded', () => {
         papers: (p) => `
             <article class="paper">
                 <p class="meta">${escapeHtml(p.venue)}</p>
-                <div>
-                    ${heading(p.title)}
-                    <p class="meta">${authorsHtml(p.authors)}</p>
-                    <p>${escapeHtml(p.description)}</p>
-                    ${linkRow(p)}
-                    ${citeHtml(p)}
-                </div>
+                ${heading(p.title)}
+                <p class="meta">${authorsHtml(p.authors)}</p>
+                <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.imageAlt)}" width="680" height="220">
+                <p class="paper-text">${escapeHtml(p.description)}</p>
+                ${linkRow(p)}
+                <button type="button" class="paper-cite" data-copy>Copy citation</button>
+                <pre tabindex="0" hidden>${escapeHtml(p.bibtex)}</pre>
             </article>`,
         projects: (p) => `
             <article class="project">
@@ -87,15 +80,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('[data-copy]').forEach(button => {
         button.addEventListener('click', async () => {
-            const pre = button.parentElement.querySelector('pre');
+            const citation = button.nextElementSibling;
             try {
-                await navigator.clipboard.writeText(pre.textContent);
+                await navigator.clipboard.writeText(citation.textContent);
                 button.textContent = 'Copied';
             } catch {
-                getSelection().selectAllChildren(pre);
+                // The browser refused, so show the citation ready to copy by hand.
+                citation.hidden = false;
+                getSelection().selectAllChildren(citation);
                 button.textContent = 'Selected, press Ctrl+C';
             }
-            setTimeout(() => { button.textContent = 'Copy BibTeX'; }, 2500);
+            setTimeout(() => { button.textContent = 'Copy citation'; }, 2500);
         });
     });
 
