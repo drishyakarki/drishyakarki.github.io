@@ -12,4 +12,4 @@ images/    photo, icons and link preview
 fonts/     Outfit font and its license
 ```
 
-Made by Ishor for Drishya.
+Made by Ishor Acharya for Drishya Karki.
