@@ -26,12 +26,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const timelineItem = (e) => `
         <li>
             <span class="meta">${escapeHtml(e.date)}</span>
-            <div>
-                <p class="item-title">${escapeHtml(e.title)}</p>
-                <p class="meta">${escapeHtml(e.place)}</p>
-                ${e.description ? `<p>${escapeHtml(e.description)}</p>` : ''}
-                ${linkRow(e)}
-            </div>
+            <span class="item-title">${e.url ? link(e.url, e.title) : escapeHtml(e.title)}</span>
+            <span class="meta">${escapeHtml(e.place)}</span>
         </li>`;
 
     const templates = {
@@ -52,10 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
         projects: (p) => `
             <article class="project">
                 ${heading(p.title)}
-                <div>
-                    <p>${escapeHtml(p.description)}</p>
-                    <p class="meta">${escapeHtml((p.tags || []).join(', '))}</p>
-                </div>
+                <p>${escapeHtml(p.description)}</p>
                 ${linkRow(p)}
             </article>`,
         updates: (u) => `
@@ -73,7 +66,16 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-list]').forEach(container => {
         const name = container.dataset.list;
         level = container.closest('section').querySelector('h1') ? 'h2' : 'h3';
-        container.innerHTML = CONTENT[name].map(templates[name]).join('');
+        const items = CONTENT[name].map(templates[name]);
+        const shown = name === 'updates' ? 5 : items.length;
+        container.innerHTML = items.slice(0, shown).join('');
+        if (items.length > shown) {
+            container.insertAdjacentHTML('afterend', `
+                <details class="older">
+                    <summary>Older updates</summary>
+                    <ul class="updates">${items.slice(shown).join('')}</ul>
+                </details>`);
+        }
     });
 
     // The sections above fill in after the page loads, so a link such as

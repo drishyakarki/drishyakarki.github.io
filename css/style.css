@@ -319,9 +319,13 @@ section {
 /* About */
 .about-grid {
     display: grid;
-    grid-template-columns: 280px 1fr;
+    grid-template-columns: 220px 1fr;
     gap: var(--gap);
-    align-items: start;
+    align-items: center;
+}
+
+.about-text {
+    font-size: 1.1875rem;
 }
 
 .portrait {
@@ -338,19 +342,16 @@ section {
 /* Experience, education and awards */
 .timeline li {
     display: grid;
-    grid-template-columns: 220px 1fr;
+    grid-template-columns: 220px 3fr 2fr;
     gap: 0.25rem var(--gap);
-    padding: 1.25rem 0;
+    align-items: baseline;
+    padding: 0.9rem 0;
     border-top: 1px solid var(--line);
 }
 
 .timeline .item-title {
     font-size: 1.125rem;
     font-weight: 600;
-}
-
-.timeline p + p:not(.meta) {
-    margin-top: 0.35rem;
 }
 
 .timeline-title {
@@ -386,18 +387,21 @@ section {
     padding: 0.25rem 0;
 }
 
-.cite {
+.cite,
+.older {
     margin-top: 0.75rem;
 }
 
-.cite summary {
+.cite summary,
+.older summary {
     padding: 0.25rem 0;
     width: fit-content;
     color: var(--muted);
     cursor: pointer;
 }
 
-.cite summary:hover {
+.cite summary:hover,
+.older summary:hover {
     color: var(--text);
 }
 
@@ -416,14 +420,10 @@ section {
 .project {
     display: grid;
     grid-template-columns: 220px 1fr 120px;
-    gap: 0.5rem var(--gap);
-    padding: 1.5rem 0;
+    gap: 0.25rem var(--gap);
+    align-items: baseline;
+    padding: 0.9rem 0;
     border-top: 1px solid var(--line);
-}
-
-.project .meta {
-    margin-top: 0.35rem;
-    font-size: 1rem;
 }
 
 .project .link-row {
