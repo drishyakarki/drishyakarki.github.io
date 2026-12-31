@@ -25,7 +25,7 @@ const renderList = (name, level) => {
 
     const timelineItem = (e) => `
         <li>
-            <span class="meta">${escapeHtml(e.date)}</span>
+            <span class="meta date">${escapeHtml(e.date)}</span>
             <span class="item-title">${e.url ? link(e.url, e.title) : escapeHtml(e.title)}</span>
             <span class="meta">${escapeHtml(e.place)}</span>
         </li>`;
@@ -33,7 +33,7 @@ const renderList = (name, level) => {
     const templates = {
         experience: (e) => `
             <li>
-                <span class="meta">${escapeHtml(e.date)}</span>
+                <span class="meta date">${escapeHtml(e.date)}</span>
                 <span class="item-title">${escapeHtml(e.title)}</span>
                 <span class="meta">${escapeHtml(e.place)}</span>
             </li>`,
@@ -41,7 +41,7 @@ const renderList = (name, level) => {
         awards: timelineItem,
         papers: (p) => `
             <article class="paper">
-                <p class="meta">${escapeHtml(p.venue)}</p>
+                <p class="meta date">${escapeHtml(p.venue)}</p>
                 <div>
                     ${heading(p.title)}
                     <p class="meta">${authorsHtml(p.authors)}</p>
@@ -58,7 +58,7 @@ const renderList = (name, level) => {
             </article>`,
         updates: (u) => `
             <li>
-                <span class="meta">${escapeHtml(u.date)}</span>
+                <span class="meta date">${escapeHtml(u.date)}</span>
                 <span>${u.url ? link(u.url, u.title) : escapeHtml(u.title)}</span>
             </li>`,
         skills: (s) => `
