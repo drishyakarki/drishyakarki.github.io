@@ -176,7 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 showStatus('Message sent. Thank you, I will get back to you.');
             } catch (error) {
                 console.error('Could not send the message:', error);
-                showStatus('Your message was not sent. Your text is still here, so you can try again or reach me on LinkedIn or WhatsApp.', true);
+                showStatus('Your message was not sent. Your text is still here, so you can try again or email me directly.', true);
             } finally {
                 button.disabled = false;
             }
