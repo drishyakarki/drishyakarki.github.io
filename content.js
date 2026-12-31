@@ -89,11 +89,11 @@ const CONTENT = {
             description: "I published our work on group activity recognition in CVsports 2026 at CVPR and helped develop OpenSportsLib. With the FIFA Research Institute at KAUST, I worked on spotting headers from player skeletons, to support medical and referee teams."
         },
         {
-            title: "Visiting Student",
+            title: "Research Intern, Visiting Student",
             place: "KAUST, remote",
             date: "Nov 2024 to Nov 2025",
-            description: "I built efficient tracking-based models for recognising events in football, supervised by Silvio Giancola, Anthony Cioppa and Bernard Ghanem. In the OSL Action Spotting library, I raised the baseline from 34% to 76% tight mAP on two-class ball action spotting.",
-            links: [{ label: "OSL Action Spotting", url: "https://github.com/OpenSportsLab/OSL-ActionSpotting" }]
+            description: "I built efficient tracking-based models for recognising events in football, supervised by Silvio Giancola, Anthony Cioppa and Bernard Ghanem. In the OSL Action Spotting library, I raised the baseline from 34% to 76% tight mAP on two-class ball action spotting. I also added a tactical minimap tool to the official SoccerNet repository.",
+            links: [{ label: "OSL Action Spotting", url: "https://github.com/OpenSportsLab/OSL-ActionSpotting" }, { label: "Minimap tool", url: "https://github.com/SoccerNet/SoccerNet/tree/main/visualization_tools" }]
         },
         {
             title: "AI Researcher",
@@ -105,13 +105,13 @@ const CONTENT = {
             title: "AI and ML Engineer",
             place: "Acid Integrations, remote",
             date: "Nov 2023 to Nov 2024",
-            description: "I worked on a football scouting product: player tracking, jersey number detection, heatmaps, minimaps and a system that matches players with clubs."
+            description: "I worked on a football scouting product: player tracking, jersey number detection, action categories, heatmaps, minimaps and a system that matches players with clubs, agents and scouts."
         },
         {
             title: "AI and ML Intern",
             place: "Acid Integrations, remote",
             date: "Aug 2023 to Nov 2023",
-            description: "I trained an English and German translation model and built a pipeline that adds translated, timed subtitles to video."
+            description: "I trained an English and German translation model and built a pipeline that adds translated, timed subtitles to video. I also wrote classic algorithms such as k-means, regression and PCA from scratch."
         }
     ],
 
@@ -168,9 +168,13 @@ const CONTENT = {
             date: "Sep 2026"
         },
         {
-            title: "Pixels or Positions? published in CVsports 2026 at CVPR",
-            date: "2026",
+            title: "Pixels or Positions? accepted to CVsports 2026 at CVPR",
+            date: "Mar 2026",
             url: "https://openaccess.thecvf.com/content/CVPR2026W/CVsports/html/Karki_Pixels_or_Positions_Benchmarking_Modalities_in_Group_Activity_Recognition_CVPRW_2026_paper.html"
+        },
+        {
+            title: "Joined KAUST as a Research Engineer",
+            date: "Jan 2026"
         },
         {
             title: "Pixels or Positions? released on arXiv",
@@ -181,6 +185,18 @@ const CONTENT = {
             title: "EasyMath released on arXiv",
             date: "May 2025",
             url: "https://arxiv.org/abs/2505.14852"
+        },
+        {
+            title: "Started a research internship at KAUST",
+            date: "Nov 2024"
+        },
+        {
+            title: "Became an AI and ML Engineer at Acid Integrations",
+            date: "Nov 2023"
+        },
+        {
+            title: "Joined Acid Integrations as an AI and ML Intern",
+            date: "Aug 2023"
         }
     ],
 
