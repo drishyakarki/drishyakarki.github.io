@@ -17,7 +17,6 @@ To preview, open `index.html` in a browser.
 | `about.html`, `research.html`, `projects.html`, `skills.html`, `contact.html` | Separate pages |
 | `404.html` | Shown when a page does not exist |
 | `script.js` | Renders the content, menu and contact form |
-| `pitch.js` | The interactive football pitch on the home page |
 | `style.css` | Styles |
 | `dk.webp`, `share.png`, `favicon.svg`, `apple-touch-icon.png` | Photo, link preview image and icons |
 | `outfit.woff2`, `OFL.txt` | The Outfit font and its license |

@@ -5,36 +5,26 @@
 // "links", "url" and "description" are optional. Leave them out if there is nothing to show.
 
 const CONTENT = {
-    // The paper shown first, with its results table.
-    featuredPaper: {
-        title: "Pixels or Positions? Benchmarking Modalities in Group Activity Recognition",
-        authors: "Drishya Karki, Merey Ramazanova, Anthony Cioppa, Silvio Giancola, Bernard Ghanem",
-        venue: "CVsports 2026 at CVPR",
-        description: "To recognise what a football team is doing, is it better to watch the video or to follow where the players are? We built SoccerNet-GAR, which pairs broadcast video with player tracking for 87,939 group activities from the 64 matches of the 2022 World Cup. A small graph network on player positions beat the best video model. The dataset is now the basis of a SoccerNet 2027 challenge.",
-        results: {
-            columns: ["Player positions", "Broadcast video"],
-            rows: [
-                { label: "Balanced accuracy", values: ["77.8%", "60.9%"] },
-                { label: "Model parameters", values: ["180K", "86.3M"] },
-                { label: "Training time", values: ["4 GPU hours", "28 GPU hours"] }
-            ]
-        },
-        links: [
-            { label: "Paper", url: "https://openaccess.thecvf.com/content/CVPR2026W/CVsports/html/Karki_Pixels_or_Positions_Benchmarking_Modalities_in_Group_Activity_Recognition_CVPRW_2026_paper.html" },
-            { label: "arXiv", url: "https://arxiv.org/abs/2511.12606" },
-            { label: "Code", url: "https://github.com/drishyakarki/pixels_vs_positions" },
-            { label: "Dataset", url: "https://huggingface.co/datasets/OpenSportsLab/SoccerNet-GAR" },
-            { label: "Challenge", url: "https://www.soccer-net.org/challenges/2027" }
-        ],
-        bibtex: `@inproceedings{karki2026pixels,
+    papers: [
+        {
+            title: "Pixels or Positions? Benchmarking Modalities in Group Activity Recognition",
+            authors: "Drishya Karki, Merey Ramazanova, Anthony Cioppa, Silvio Giancola, Bernard Ghanem",
+            venue: "CVsports 2026 at CVPR",
+            description: "To recognise what a football team is doing, is it better to watch the video or to follow where the players are? We built SoccerNet-GAR, which pairs broadcast video with player tracking for 87,939 group activities from the 64 matches of the 2022 World Cup. A small graph network on player positions beat the best video model. The dataset is now the basis of a SoccerNet 2027 challenge.",
+            links: [
+                { label: "Paper", url: "https://openaccess.thecvf.com/content/CVPR2026W/CVsports/html/Karki_Pixels_or_Positions_Benchmarking_Modalities_in_Group_Activity_Recognition_CVPRW_2026_paper.html" },
+                { label: "arXiv", url: "https://arxiv.org/abs/2511.12606" },
+                { label: "Code", url: "https://github.com/drishyakarki/pixels_vs_positions" },
+                { label: "Dataset", url: "https://huggingface.co/datasets/OpenSportsLab/SoccerNet-GAR" },
+                { label: "Challenge", url: "https://www.soccer-net.org/challenges/2027" }
+            ],
+            bibtex: `@inproceedings{karki2026pixels,
   title     = {Pixels or Positions? Benchmarking Modalities in Group Activity Recognition},
   author    = {Karki, Drishya and Ramazanova, Merey and Cioppa, Anthony and Giancola, Silvio and Ghanem, Bernard},
   booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops},
   year      = {2026}
 }`
-    },
-
-    papers: [
+        },
         {
             title: "EasyMath: A 0-shot Math Benchmark for SLMs",
             authors: "Drishya Karki, Michiel Kamphuis, Angelecia Frey",

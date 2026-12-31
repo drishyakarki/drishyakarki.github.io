@@ -23,23 +23,6 @@ document.addEventListener('DOMContentLoaded', () => {
             <button type="button" class="btn btn-small" data-copy>Copy BibTeX</button>
         </details>`;
 
-    const paperText = (paper) => `
-        ${heading(paper.title)}
-        <p class="meta">${authorsHtml(paper.authors)}</p>
-        <p class="venue">${escapeHtml(paper.venue)}</p>
-        <p>${escapeHtml(paper.description)}</p>
-        ${linkRow(paper)}
-        ${citeHtml(paper)}`;
-
-    const resultsTable = ({ columns, rows }) => `
-        <table class="results">
-            <caption>Best model of each kind</caption>
-            <thead><tr><td></td>${columns.map(c => `<th scope="col">${escapeHtml(c)}</th>`).join('')}</tr></thead>
-            <tbody>${rows.map(r => `
-                <tr><th scope="row">${escapeHtml(r.label)}</th>${r.values.map(v => `<td>${escapeHtml(v)}</td>`).join('')}</tr>`).join('')}
-            </tbody>
-        </table>`;
-
     const timelineItem = (e) => `
         <li>
             <span class="meta">${escapeHtml(e.date)}</span>
@@ -55,8 +38,17 @@ document.addEventListener('DOMContentLoaded', () => {
         experience: timelineItem,
         education: timelineItem,
         awards: timelineItem,
-        featured: (p) => `<article class="paper paper-featured"><div>${paperText(p)}</div>${p.results ? resultsTable(p.results) : ''}</article>`,
-        papers: (p) => `<article class="paper">${paperText(p)}</article>`,
+        papers: (p) => `
+            <article class="paper">
+                <p class="meta">${escapeHtml(p.venue)}</p>
+                <div>
+                    ${heading(p.title)}
+                    <p class="meta">${authorsHtml(p.authors)}</p>
+                    <p>${escapeHtml(p.description)}</p>
+                    ${linkRow(p)}
+                    ${citeHtml(p)}
+                </div>
+            </article>`,
         projects: (p) => `
             <article class="project">
                 ${heading(p.title)}
@@ -78,11 +70,10 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>`
     };
 
-    const lists = { ...CONTENT, featured: [CONTENT.featuredPaper] };
     document.querySelectorAll('[data-list]').forEach(container => {
         const name = container.dataset.list;
         level = container.closest('section').querySelector('h1') ? 'h2' : 'h3';
-        container.innerHTML = lists[name].map(templates[name]).join('');
+        container.innerHTML = CONTENT[name].map(templates[name]).join('');
     });
 
     // The sections above fill in after the page loads, so a link such as
