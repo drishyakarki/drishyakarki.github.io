@@ -95,7 +95,7 @@ const CONTENT = {
             title: "AI and ML Engineer",
             place: "Acid Integrations, remote",
             date: "Nov 2023 to Nov 2024",
-            description: "I worked on a football scouting product: player tracking, jersey number detection, action categories, heatmaps, minimaps and a system that matches players with clubs, agents and scouts."
+            description: "I worked on a football scouting product, covering player tracking, jersey number detection, action categories, heatmaps, minimaps and a system that matches players with clubs, agents and scouts."
         },
         {
             title: "AI and ML Intern",

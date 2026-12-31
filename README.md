@@ -8,7 +8,7 @@ It is plain HTML, CSS and JavaScript. To change what it says, edit `js/content.j
 *.html     pages
 css/       styles
 js/        content and scripts
-images/    photo, icons and link preview
+images/    photo, icons, link preview and the home page scene
 fonts/     Outfit font and its license
 ```
 
