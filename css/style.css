@@ -317,22 +317,8 @@ section {
 }
 
 /* About */
-.about-grid {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: var(--gap);
-    align-items: center;
-}
-
 .about-text {
     font-size: 1.1875rem;
-}
-
-.portrait {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 10px;
 }
 
 .about-text p + p {
@@ -526,7 +512,6 @@ footer {
     .scene-text,
     .paper,
     .contact-grid,
-    .about-grid,
     .project,
     .timeline li {
         grid-template-columns: minmax(0, 1fr);
@@ -536,10 +521,6 @@ footer {
         height: 74%;
         object-fit: cover;
         object-position: 50% 0;
-    }
-
-    .portrait {
-        max-width: 240px;
     }
 
     .nav-toggle {
