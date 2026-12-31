@@ -55,6 +55,12 @@ const CONTENT = {
             description: "The scripts I keep reaching for when I analyse and visualise football data.",
             tags: ["Python", "Football analytics"],
             links: [{ label: "Code", url: "https://github.com/drishyakarki/football_tools" }]
+        },
+        {
+            title: "TongueTechies",
+            description: "Our team built IndigeTranslate at a linguistic hackathon in Nepal, to help keep Nepal Bhasa in use. I trained and deployed the models that translate between Nepal Bhasa and English.",
+            tags: ["Python", "Dart", "Translation"],
+            links: [{ label: "Code", url: "https://github.com/TongueTechies/" }]
         }
     ],
 
