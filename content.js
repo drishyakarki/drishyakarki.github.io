@@ -65,12 +65,6 @@ const CONTENT = {
             description: "The scripts I keep reaching for when I analyse and visualise football data.",
             tags: ["Python", "Football analytics"],
             links: [{ label: "Code", url: "https://github.com/drishyakarki/football_tools" }]
-        },
-        {
-            title: "MicroGrad",
-            description: "A tiny deep learning library with automatic differentiation, written to learn how frameworks work inside. It is inspired by Andrej Karpathy, and its gradients are tested against PyTorch.",
-            tags: ["Python", "Autograd"],
-            links: [{ label: "Code", url: "https://github.com/drishyakarki/MicroGrad" }]
         }
     ],
 
